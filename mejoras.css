@@ -1,0 +1,12 @@
+.wish-card__meta,.wish-row__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;overflow-wrap:anywhere}
+html .wish-card__price,html[data-theme] .wish-card__price{
+display:inline-block;max-width:100%;margin:2px 0;padding:5px 9px;
+font:750 19px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+color:#102d25;background:#a0f4ca;border:2px solid #123b32;
+box-shadow:0 2px #071a15;letter-spacing:normal;text-shadow:none;overflow-wrap:anywhere}
+.wish-thumb{container-type:inline-size}
+.ww-icon{font:48px/1 system-ui;font-size:56cqw;filter:drop-shadow(0 4px 0 #0003)}
+.ww-preview{display:flex;gap:16px;align-items:center;margin:10px 0;padding:12px;background:var(--panel-3);overflow-wrap:anywhere}
+.ww-preview p{margin:4px 0;font:15px/1.45 system-ui}
+.ww-preview .wish-thumb{flex:none}
+.toaster,.toast{pointer-events:none}.toast button{pointer-events:auto}
