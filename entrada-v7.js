@@ -1,0 +1,87 @@
+const $=s=>document.querySelector(s), video=$('video'), msg=$('#msg'), code=$('#code')
+const extract=text=>new URLSearchParams(text.split('?')[1]||'').get('inv')||text.trim()
+if(location.hash.includes('?inv='))code.value=extract(location.hash)
+history.replaceState(null,'',location.pathname)
+let running=false,reader
+function stop(){
+ running=false
+ video.srcObject?.getTracks().forEach(t=>t.stop())
+ video.srcObject=null
+ video.hidden=true
+ $('#scan').textContent='📷 Escanear QR'
+}
+addEventListener('pagehide',stop)
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+addEventListener('hashchange',()=>location.reload())
+async function enter(owner){
+ stop()
+ msg.textContent=''
+ const key=(owner?$('#key').value.trim():extract(code.value)).toUpperCase()
+ try{
+  const {begin}=await import('./assets/reino-v7.js')
+  if(!await begin(key,owner))msg.textContent=owner?'Clave de dueño incorrecta.':'Código incorrecto. Pide una invitación nueva.'
+ }catch(err){console.error(err);msg.textContent='No se pudo entrar. Comprueba tu conexión y el almacenamiento del navegador.'}
+}
+$('#join').onsubmit=e=>{e.preventDefault();enter(false)}
+$('#admin').onsubmit=e=>{e.preventDefault();enter(true)}
+async function decode(source){
+ reader??=import('./assets/jsQR.js')
+ await reader
+ const canvas=document.createElement('canvas'),w=source.videoWidth||source.width,h=source.videoHeight||source.height
+ const scale=Math.min(1,1400/Math.max(w,h))
+ canvas.width=w*scale;canvas.height=h*scale
+ const ctx=canvas.getContext('2d')
+ ctx.drawImage(source,0,0,canvas.width,canvas.height)
+ const image=ctx.getImageData(0,0,canvas.width,canvas.height)
+ const result=window.jsQR(image.data,image.width,image.height)
+ if(!result)return false
+ code.value=extract(result.data)
+ await enter(false)
+ return true
+}
+$('#photo').onchange=async e=>{
+ stop()
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{const img=await createImageBitmap(file);const ok=await decode(img);img.close();if(ok)return}catch{}
+ msg.textContent='No se pudo leer el QR. Prueba otra imagen o escribe el código.'
+}
+$('#scan').onclick=async()=>{
+ if(running)return stop()
+ running=true;msg.textContent='';$('#scan').textContent='Cancelar escaneo'
+ try{
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})
+ if(!running){stream.getTracks().forEach(t=>t.stop());return}
+ video.srcObject=stream;video.hidden=false;await video.play()
+ while(running){if(await decode(video))return;await new Promise(r=>setTimeout(r,240))}
+ }catch{stop();msg.textContent='No se pudo abrir la cámara. Usa una imagen del QR o escribe el código.'}
+}
+
+const oneTime=sessionStorage.getItem('ww.enter')
+sessionStorage.removeItem('ww.enter')
+if(oneTime){
+ document.querySelector('#key').value=oneTime
+ enter(true).finally(()=>{const box=document.querySelector('#key');if(box)box.value=''})
+}
+
+$('#start-realm').onclick=async e=>{
+ stop()
+ const invite=extract(code.value).toUpperCase()
+ if(!/^(JP-[0-9A-F]{12}|WW-[0-9A-F]{20})$/.test(invite)){
+  msg.textContent='Para fundar tu reino, pega la invitación que recibiste o escanea su QR.'
+  code.focus()
+  return
+ }
+ const button=e.currentTarget
+ button.disabled=true
+ msg.textContent=''
+ try{const {startRealm}=await import('./assets/reino-v7.js');startRealm(invite)}
+ catch{msg.textContent='No se pudo abrir el formulario. Comprueba tu conexión.'}
+ finally{button.disabled=false}
+}
+
+$('#forgot').onclick=async()=>{
+ stop()
+ try{const {startRecovery}=await import('./assets/reino-v7.js');startRecovery()}
+ catch{msg.textContent='No se pudo abrir la recuperación. Comprueba tu conexión.'}
+}

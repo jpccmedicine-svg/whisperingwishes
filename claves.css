@@ -1,0 +1,8 @@
+.key-dialog{overflow-wrap:anywhere}
+.key-dialog article{border:2px solid var(--ink-dim);padding:10px;margin-top:12px}
+.key-dialog code{display:block;font:600 15px/1.5 monospace;padding:10px;user-select:all}
+.key-dialog label,.key-dialog strong{display:block;margin:10px 0}
+.key-dialog input[type=checkbox]{vertical-align:middle;min-height:0;width:22px;height:22px;margin:0;accent-color:#07824d}
+.key-dialog [role=status]{font-weight:600}
+.key-dialog input:not([type=checkbox]){font:16px system-ui}
+.key-dialog button:disabled{opacity:.55}
