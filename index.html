@@ -8,11 +8,38 @@
     <meta name="theme-color" content="#0b0a1f" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Whisperingwishes · Hoja de Ruta de Misiones</title>
-    <script type="module" crossorigin src="./assets/index-l_O37GLW.js"></script>
+    <script type="module" crossorigin src="./entrada.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-ix5xH31w.css">
   </head>
   <body>
-    <div id="root"></div>
+    
+<style>
+#entry{width:min(94%,480px);margin:clamp(16px,7vh,80px) auto;padding:24px;text-align:center;display:grid;gap:15px}
+#entry form,#entry details[open] form{display:grid;gap:12px;margin:12px 0}
+#entry h1,#entry p{margin:0}#entry summary{cursor:pointer;padding:10px}
+#entry input{text-align:center;font-size:16px;min-width:0;width:100%}
+#entry .pixel-btn{width:100%;white-space:normal;min-height:46px}
+#entry [role=alert]{color:#ff8192}#entry small{line-height:1.45}
+#entry video{width:100%;max-height:240px}#entry [hidden]{display:none}
+</style>
+<main id="entry" class="gate pixel-frame">
+<div style="font-size:38px" aria-hidden="true">🏰</div>
+<h1 class="gate__title">Whispering Wishes</h1>
+<p>Entra al Reino como invitado</p>
+<form id="join">
+<label for="code">Código de invitación</label>
+<input id="code" class="input" placeholder="Escribe o pega el código" required autocomplete="off" spellcheck="false">
+<button class="pixel-btn pixel-btn--gold">Entrar como invitado</button>
+</form>
+<button id="scan" class="pixel-btn pixel-btn--blue">📷 Escanear QR</button>
+<video muted playsinline hidden></video>
+<label class="link-btn" style="cursor:pointer">Abrir QR desde una imagen<input type="file" accept="image/*" id="photo" hidden></label>
+<p id="msg" role="alert"></p>
+<details><summary>Acceso de dueño</summary>
+<form id="admin"><label for="key">Clave privada de dueño</label><input id="key" class="input" type="password" required autocomplete="current-password"><button class="pixel-btn pixel-btn--pink">Entrar a mi Reino</button></form></details>
+<small>Versión local · Los cambios se guardan solo en este navegador.</small>
+</main><div id="root"></div>
     <noscript>Whisperingwishes necesita JavaScript para abrir las puertas del Reino.</noscript>
   </body>
 </html>
+
