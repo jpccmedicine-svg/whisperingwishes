@@ -1,0 +1,8 @@
+.places section{max-height:43dvh;overflow-y:auto;overscroll-behavior:contain}
+.places select{margin-top:8px;width:100%;font-size:16px}
+.places summary{cursor:pointer;padding:12px 0}
+.places h2{margin-bottom:0}
+.places article small{display:block}
+.places article button{min-height:40px}
+.edit-media button{width:100%}
+.edit-media a{color:inherit;overflow-wrap:anywhere}
