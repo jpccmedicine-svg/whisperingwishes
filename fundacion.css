@@ -1,0 +1,20 @@
+.founder{width:min(92vw,440px);padding:22px;background:var(--panel-3);color:var(--ink);line-height:1.45}
+.founder::backdrop{background:#070617db}
+.founder button,.founder input{margin-top:12px;width:100%;min-height:44px}
+.founder input[readonly]{font:14px monospace}
+dialog.founder{margin:auto;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;text-align:center;padding:clamp(15px,4vw,25px);background:var(--panel);font:16px/1.45 system-ui,sans-serif}
+.founder h2{margin:8px 0;font:700 24px/1.2 var(--font-hud);outline:none}
+.founder p{margin:10px 0}
+.founder small{display:block;color:var(--ink-dim);margin:7px 0;font-weight:650}
+.founder label{display:block;font-weight:650}
+.founder input[readonly]{text-align:center;font-size:16px}
+.founder button{white-space:normal}
+.founder .link-btn{margin:0 auto 4px;display:block}
+.founder .private-key{display:block;user-select:all;overflow-wrap:anywhere;letter-spacing:1px;background:#17112c;color:#ffe9a7;padding:12px;font:700 19px/1.55 monospace}
+.my-qr svg{display:block;width:min(224px,100%);margin:12px auto}
+.founder [role=status]{color:var(--ink)}
+#entry #start-realm{margin:0}
+#entry #msg:empty{display:none}
+#entry #join{margin:0}
+#entry summary{font-weight:bold}
+.ww-create{min-height:44px}

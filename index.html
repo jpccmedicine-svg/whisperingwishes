@@ -8,9 +8,9 @@
     <meta name="theme-color" content="#0b0a1f" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Whisperingwishes · Hoja de Ruta de Misiones</title>
-    <script type="module" crossorigin src="./entrada-v4.js"></script>
+    <script type="module" crossorigin src="./entrada-v5.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-ix5xH31w.css">
-  <link rel="stylesheet" href="./mejoras.css"><link rel="stylesheet" href="./reinos.css"></head>
+  <link rel="stylesheet" href="./mejoras.css"><link rel="stylesheet" href="./fundacion.css"></head>
   <body>
     
 <style>
@@ -25,19 +25,20 @@
 <main id="entry" class="gate pixel-frame">
 <div style="font-size:38px" aria-hidden="true">🏰</div>
 <h1 class="gate__title">Whispering Wishes</h1>
-<p>Entra al Reino como invitado</p>
+<p>Con una invitación puedes visitar un reino o fundar el tuyo.</p>
 <form id="join">
 <label for="code">Código de invitación</label>
 <input id="code" class="input" placeholder="Escribe o pega el código" required autocomplete="off" spellcheck="false">
 <button class="pixel-btn pixel-btn--gold">Entrar como invitado</button>
 </form>
+<button id="start-realm" class="pixel-btn pixel-btn--pink">🏰 Fundar mi reino</button>
 <button id="scan" class="pixel-btn pixel-btn--blue">📷 Escanear QR</button>
 <video muted playsinline hidden></video>
 <label class="link-btn" style="cursor:pointer">Abrir QR desde una imagen<input type="file" accept="image/*" id="photo" hidden></label>
 <p id="msg" role="alert"></p>
-<details><summary>Acceso de dueño</summary>
+<details><summary>🔐 Acceso de dueño</summary>
 <form id="admin"><label for="key">Clave privada de dueño</label><input id="key" class="input" type="password" required autocomplete="current-password"><button class="pixel-btn pixel-btn--pink">Entrar a mi Reino</button></form></details>
-<small>¿Es tu primera visita? Entra con una invitación y pulsa «Crear mi reino» para tener tu propia lista.</small>
+<small>Al fundar tu reino recibirás tu clave privada, un código para amigos y tu propio QR.</small>
 </main><div id="root"></div>
     <noscript>Whisperingwishes necesita JavaScript para abrir las puertas del Reino.</noscript>
   </body>
