@@ -1,0 +1,4 @@
+.founder{width:min(92vw,440px);padding:22px;background:var(--panel-3);color:var(--ink);line-height:1.45}
+.founder::backdrop{background:#070617db}
+.founder button,.founder input{margin-top:12px;width:100%;min-height:44px}
+.founder input[readonly]{font:14px monospace}
